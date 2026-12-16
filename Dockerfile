@@ -1,4 +1,4 @@
-FROM python:3.14-alpine3.23 AS builder
+FROM python:3.14-alpine3.25 AS builder
 RUN apk add git gcc && \
     pip install uv
 COPY . /app
@@ -6,7 +6,7 @@ WORKDIR /app
 RUN uv build --wheel
 
 
-FROM python:3.14-alpine3.23
+FROM python:3.14-alpine3.25
 
 LABEL org.opencontainers.image.source=https://github.com/kmille/kostenerstattung
 LABEL org.opencontainers.image.description="Webbasiertes Tool für Kosteneinreichung, Kostenerstattung, Kommunikation und Buchhaltung in Vereinen"
